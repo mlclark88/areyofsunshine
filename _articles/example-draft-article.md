@@ -1,6 +1,6 @@
 ---
 title: "Welcome to A Rey of Sunshine: Adventure Is Better With Your Dog"
-published: false
+published: true
 slug: welcome-to-areyofsunshine
 summary: |-
   Focus keyphrase
