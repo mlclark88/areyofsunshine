@@ -17,7 +17,7 @@ Turn on **Travel guide** to also list an article on the Travel Guides page. It s
 
 - **Drafts stay off the site.** Jekyll skips any article with Published off, so drafts never get a page, never show in listings and never go in the sitemap. The Markdown file is still visible in the GitHub repository, because the repository is public.
 - **Don't change a slug after publishing.** The URL comes from the slug, so changing it breaks old links.
-- **Photos are shrunk automatically.** After you upload, a GitHub Action resizes anything wider than 2000px and compresses it, then commits the smaller file under the same name.
+- **Keep photos around 2000px wide.** Phone photos straight off the camera are often 4000px+ and several MB. Export or resize to about 2000px wide (JPEG, under ~500 KB) before uploading so pages load fast. The site already lazy-loads every photo below the fold.
 - **SEO title and description are optional.** Leave them blank and the site uses the article title and short excerpt.
 - **Categories:** to add or rename one, update the list in `.pages.yml` (CMS dropdown) and in `_config.yml` under `article_categories` (filter order on the site).
 
