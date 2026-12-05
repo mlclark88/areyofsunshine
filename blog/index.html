@@ -1,0 +1,45 @@
+---
+layout: base
+title: Blog
+seo_title: "Blog | A Rey of Sunshine: dog-friendly travel stories"
+description: Trip stories, dog-friendly stays, trails, beaches and road-trip tips from Melissa and her co-pilot Rey.
+nav: blog
+schema_type: Blog
+body_class: page-blog
+---
+{%- assign articles = site.articles | sort: "date" | reverse -%}
+{%- assign guides = articles | where: "travel_guide", true -%}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">The blog · Notes from the road</p>
+    <h1>Stories from the <em>passenger seat</em></h1>
+    <p class="lede">Where Rey and I went, what was worth it and what I'd skip next time, with honest notes on where dogs are actually welcome.</p>
+  </div>
+</section>
+
+<section class="listing-section" aria-label="Articles">
+  <div class="wrap">
+    {% include article-list.html articles=articles feature=true empty="The first stories from the road are on their way. Check back soon." %}
+  </div>
+</section>
+
+<section class="band guides-promo" aria-labelledby="guides-h">
+  <div class="wrap">
+    <div class="promo-head">
+      <div>
+        <p class="eyebrow">Planning a trip?</p>
+        <h2 id="guides-h">Travel guides</h2>
+        <p class="section-sub">Where to stay, walk, swim and eat with a dog, gathered into one place per destination.</p>
+      </div>
+      <a class="btn" href="{{ '/travel-guides/' | relative_url }}">Browse all travel guides →</a>
+    </div>
+    {%- if guides.size > 0 %}
+    <div class="cards cards-3">
+      {%- for a in guides limit: 3 %}
+      {% include card.html article=a %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

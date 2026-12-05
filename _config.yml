@@ -1,0 +1,67 @@
+# Site settings for GitHub Pages (built with Jekyll automatically on every push to main).
+# The homepage (index.html) has no front matter, so Jekyll copies it through untouched.
+
+title: A Rey of Sunshine
+tagline: Trips worth taking, with your dog in the passenger seat.
+description: Dog-friendly travel guides, trip notes and road-trip tips from Melissa and Rey, plus the things I make between trips.
+url: https://areyofsunshine.com
+baseurl: ""
+lang: en_US
+default_author: Melissa
+default_image: /images/rey-portrait.jpg
+timezone: America/New_York
+
+# Publish articles even if their date is later than the build time (the site
+# only rebuilds when something is committed, so "scheduled" posts would stall).
+future: true
+
+# Articles per page on the Blog and Travel Guides pages
+per_page: 9
+
+# Shown as the category filter, in this order. Keep in sync with .pages.yml.
+article_categories:
+  - Trips & Itineraries
+  - Dog-Friendly Stays
+  - Trails & Hikes
+  - Beaches
+  - Patios & Eats
+  - Road Trip Tips
+  - Packing & Gear
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+# Articles live in _articles/ and publish at /blog/<slug>/
+collections:
+  articles:
+    output: true
+    permalink: /blog/:slug/
+
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+      author: Melissa
+
+feed:
+  collections:
+    articles:
+      path: /blog/feed.xml
+
+exclude:
+  - README.md
+  - PUBLISHING.md
+  - .pages.yml
+  - .github/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/

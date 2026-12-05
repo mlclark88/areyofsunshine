@@ -1,0 +1,16 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}"><div class="dot" aria-hidden="true"></div><span>A Rey of Sunshine</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="{{ '/#explore' | relative_url }}">Travel</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}"{% if page.nav == "blog" %} aria-current="page"{% endif %}>Blog</a></li>
+        <li><a href="{{ '/travel-guides/' | relative_url }}"{% if page.nav == "guides" %} aria-current="page"{% endif %}>Travel Guides</a></li>
+        <li><a href="{{ '/#adventures' | relative_url }}">Rey's adventures</a></li>
+        <li><a href="{{ '/#shop' | relative_url }}">Shop</a></li>
+        <li><a href="{{ '/#about' | relative_url }}">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

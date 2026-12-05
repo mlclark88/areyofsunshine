@@ -1,0 +1,97 @@
+---
+layout: base
+body_class: page-article
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | floor | plus: 1 -%}
+{%- assign share_url = page.url | absolute_url | url_encode -%}
+{%- assign share_title = page.title | url_encode -%}
+{%- assign share_img = page.cover_image | default: site.default_image | absolute_url | url_encode -%}
+{%- if page.travel_guide -%}
+  {%- assign back_url = '/travel-guides/' -%}{%- assign back_label = 'All travel guides' -%}
+{%- else -%}
+  {%- assign back_url = '/blog/' -%}{%- assign back_label = 'All articles' -%}
+{%- endif -%}
+
+<article class="post">
+  <header class="post-head">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        {%- if page.travel_guide %} <span aria-hidden="true">/</span> <a href="{{ '/travel-guides/' | relative_url }}">Travel Guides</a>{% endif %}
+        {%- if page.category %} <span aria-hidden="true">/</span> <a href="{{ '/blog/' | relative_url }}?category={{ page.category | slugify }}">{{ page.category }}</a>{% endif %}
+      </nav>
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}<p class="lede">{{ page.summary | strip_html }}</p>{% endif %}
+      <p class="byline">
+        <span>By <span>{{ page.author | default: site.default_author }}</span></span>
+        <span aria-hidden="true">·</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span aria-hidden="true">·</span>
+        <span>{{ minutes }} min read</span>
+        {%- if page.travel_guide %}<span class="badge">Travel guide</span>{% endif %}
+      </p>
+    </div>
+  </header>
+
+  {%- if page.cover_image %}
+  <figure class="post-cover wrap">
+    <img src="{{ page.cover_image | relative_url }}" alt="{{ page.cover_alt | default: '' | escape }}" width="1600" height="1000" fetchpriority="high" decoding="async">
+  </figure>
+  {%- endif %}
+
+  <div class="wrap narrow">
+    <div class="prose">
+      {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
+    </div>
+
+    <aside class="share" aria-label="Share this article">
+      <p class="share-label">Share this</p>
+      <ul>
+        <li><a href="https://www.pinterest.com/pin/create/button/?url={{ share_url }}&amp;media={{ share_img }}&amp;description={{ share_title }}" target="_blank" rel="noopener">Pinterest</a></li>
+        <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://x.com/intent/post?url={{ share_url }}&amp;text={{ share_title }}" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.threads.net/intent/post?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener">Threads</a></li>
+        <li><a href="mailto:?subject={{ share_title }}&amp;body={{ share_url }}">Email</a></li>
+        <li><button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">Copy link</button></li>
+      </ul>
+    </aside>
+
+    <p class="back"><a class="btn" href="{{ back_url | relative_url }}">← {{ back_label }}</a>{% if page.travel_guide %} <a class="btn ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>{% endif %}</p>
+  </div>
+</article>
+
+{%- comment -%} Related: same category first, then the newest of the rest {%- endcomment -%}
+{%- assign all = site.articles | sort: "date" | reverse -%}
+{%- assign related_urls = "" -%}
+{%- assign count = 0 -%}
+{%- for a in all -%}
+  {%- if count < 3 and a.url != page.url and page.category and a.category == page.category -%}
+    {%- assign related_urls = related_urls | append: a.url | append: "|" -%}{%- assign count = count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for a in all -%}
+  {%- assign key = a.url | append: "|" -%}
+  {%- if count < 3 and a.url != page.url -%}
+    {%- unless related_urls contains key -%}
+      {%- assign related_urls = related_urls | append: key -%}{%- assign count = count | plus: 1 -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if count > 0 %}
+<section class="band related" aria-labelledby="related-h">
+  <div class="wrap">
+    <h2 id="related-h">Keep reading</h2>
+    <div class="cards cards-3">
+      {%- assign keys = related_urls | split: "|" -%}
+      {%- for k in keys -%}
+        {%- for a in all -%}
+          {%- if a.url == k %}
+      {% include card.html article=a %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

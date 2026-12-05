@@ -1,0 +1,22 @@
+{%- assign a = include.article -%}
+{%- assign cat_slug = a.category | slugify -%}
+<article class="card{% if include.feature %} feature{% endif %}" data-category="{{ cat_slug }}">
+  <a class="card-link" href="{{ a.url | relative_url }}">
+    <div class="card-img">
+      {%- if a.cover_image %}
+      <img src="{{ a.cover_image | relative_url }}" alt="{{ a.cover_alt | default: '' | escape }}" width="1200" height="900" loading="lazy" decoding="async">
+      {%- else %}
+      <div class="card-ph" aria-hidden="true"><span>☀</span></div>
+      {%- endif %}
+    </div>
+    <div class="card-txt">
+      <p class="card-meta">
+        {%- if a.category %}<span class="card-cat">{{ a.category }}</span>{% endif -%}
+        {%- if a.travel_guide %}<span class="badge">Travel guide</span>{% endif -%}
+      </p>
+      <h3>{{ a.title }}</h3>
+      {%- if a.summary %}<p class="card-sum">{{ a.summary | strip_html }}</p>{% endif %}
+      <p class="card-date"><time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: "%B %-d, %Y" }}</time></p>
+    </div>
+  </a>
+</article>

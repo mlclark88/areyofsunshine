@@ -1,0 +1,135 @@
+# Pages CMS configuration: https://pagescms.org/docs/configuration/
+# Articles are Markdown files in _articles/. GitHub Pages (Jekyll) turns each
+# published one into /blog/<slug>/ a minute or two after Pages CMS saves it.
+
+media:
+  - name: images
+    label: Images
+    input: images/uploads
+    output: /images/uploads
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, gif, avif]
+    rename: safe
+
+content:
+  - name: articles
+    label: Articles
+    icon: News01
+    type: collection
+    path: _articles
+    filename: '{fields.slug}.md'
+    subfolders: false
+    create:
+      label: New Article
+    view:
+      fields: [title, category, date, published, travel_guide]
+      primary: title
+      sort: [date, title]
+      search: [title, summary]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Off = draft. Drafts are saved to GitHub but never appear on the site, in search engines or in the sitemap. Turn on and save to publish.
+
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers and hyphens only, like dog-friendly-cape-cod
+        description: 'The end of the web address: dog-friendly-cape-cod becomes areyofsunshine.com/blog/dog-friendly-cape-cod/. Lowercase words joined by hyphens. Avoid changing it after publishing, since old links would break.'
+
+      - name: summary
+        label: Short excerpt
+        type: text
+        required: true
+        description: One or two sentences shown on article cards and used as the search description if you leave SEO description blank.
+
+      - name: cover_image
+        label: Featured / cover image
+        type: image
+        description: Landscape photos look best (about 1600 × 1000 or larger). Also used when the article is shared on social media.
+        options:
+          media: images
+          path: images/uploads
+
+      - name: cover_alt
+        label: Cover image alt text
+        type: string
+        description: Describe the photo for people using screen readers, like "Rey sitting on a dune at sunset in Truro".
+
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          placeholder: Choose a category
+          values:
+            - Trips & Itineraries
+            - Dog-Friendly Stays
+            - Trails & Hikes
+            - Beaches
+            - Patios & Eats
+            - Road Trip Tips
+            - Packing & Gear
+
+      - name: travel_guide
+        label: Travel guide
+        type: boolean
+        default: false
+        description: Turn on to also list this article on the Travel Guides page. It still appears on the Blog.
+
+      - name: date
+        label: Publication date
+        type: date
+        options:
+          format: yyyy-MM-dd
+
+      - name: author
+        label: Author
+        type: string
+        default: Melissa
+
+      - name: seo_title
+        label: SEO title
+        type: string
+        description: Optional. The title shown in Google and browser tabs (about 60 characters). Leave blank to use "Article title | A Rey of Sunshine".
+
+      - name: seo_description
+        label: SEO meta description
+        type: text
+        description: Optional. The snippet shown under the title in Google (about 150–160 characters). Leave blank to use the short excerpt.
+
+      - name: body
+        label: Article
+        type: rich-text
+        description: 'To caption a photo, put an italic line directly under it. Use Heading 2 for main sections and Heading 3 for sub-sections.'
+        options:
+          format: markdown
+          media: images
+          path: images/uploads
+          snippets:
+            - label: Photo with caption
+              source: |
+                ![Describe the photo for screen readers](/images/uploads/your-photo.jpg)
+
+                *Your caption here*
+            - label: Quick facts (travel guide)
+              source: |
+                ## Quick facts
+
+                - **Best time to go:**
+                - **Dog-friendly stay:**
+                - **Leash rules:**
+                - **Nearest vet:**

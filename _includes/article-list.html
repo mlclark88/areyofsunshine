@@ -1,0 +1,37 @@
+{%- comment -%}
+  Card grid with category filter and pagination.
+  include.articles: the articles to show (already sorted, newest first)
+  include.empty: message when there are none yet
+{%- endcomment -%}
+{%- assign list = include.articles -%}
+{%- if list.size > 0 -%}
+<div class="listing" data-per-page="{{ site.per_page | default: 9 }}"{% if include.feature %} data-feature{% endif %}>
+  {%- assign used = 0 -%}
+  {%- capture chips -%}
+    {%- for c in site.article_categories -%}
+      {%- assign n = list | where: "category", c | size -%}
+      {%- if n > 0 -%}{%- assign used = used | plus: 1 -%}
+      <button type="button" class="chip" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }} <span class="count">{{ n }}</span></button>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if used > 1 %}
+  <div class="filters" role="group" aria-label="Filter by category">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="count">{{ list.size }}</span></button>
+    {{ chips }}
+  </div>
+  {%- endif %}
+  <p class="filter-status" aria-live="polite"></p>
+  <div class="cards">
+    {%- for a in list %}
+    {% include card.html article=a %}
+    {%- endfor %}
+  </div>
+  <nav class="pager" aria-label="Pagination" hidden></nav>
+</div>
+{%- else -%}
+<div class="empty">
+  <div class="empty-sun" aria-hidden="true"></div>
+  <p>{{ include.empty | default: "The first stories are on their way. Check back soon." }}</p>
+</div>
+{%- endif -%}

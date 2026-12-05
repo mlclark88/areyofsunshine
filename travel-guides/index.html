@@ -1,0 +1,29 @@
+---
+layout: base
+title: Travel Guides
+seo_title: "Dog-Friendly Travel Guides | A Rey of Sunshine"
+description: Dog-friendly travel guides with where to stay, walk, swim and eat with your dog, tested by Melissa and Rey.
+nav: guides
+schema_type: CollectionPage
+body_class: page-guides
+---
+{%- assign articles = site.articles | sort: "date" | reverse -%}
+{%- assign guides = articles | where: "travel_guide", true -%}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Travel guides · Dog-friendly, tested by Rey</p>
+    <h1>Go further, <em>together</em></h1>
+    <p class="lede">Destination guides for traveling with a dog: stays that welcome them, trails worth the drive, beaches with the rules spelled out, and patios that bring the water bowl without asking.</p>
+    <p class="crumb-link"><a href="{{ '/blog/' | relative_url }}">← Back to the blog</a></p>
+  </div>
+</section>
+
+<section class="listing-section" aria-label="Travel guides">
+  <div class="wrap">
+    {% include article-list.html articles=guides empty="The first travel guides are being written now. In the meantime, the blog has notes from the road." %}
+    {%- if guides.size == 0 %}
+    <p class="center"><a class="btn" href="{{ '/blog/' | relative_url }}">Read the blog</a></p>
+    {%- endif %}
+  </div>
+</section>
