@@ -4,7 +4,7 @@
   <a class="card-link" href="{{ a.url | relative_url }}">
     <div class="card-img">
       {%- if a.cover_image %}
-      <img src="{{ a.cover_image | relative_url }}" alt="{{ a.cover_alt | default: '' | escape }}" width="1200" height="900" loading="lazy" decoding="async">
+      <img src="{{ a.cover_image | relative_url }}" alt="{{ a.cover_alt | default: '' | escape }}"{% if a.cover_focus and a.cover_focus != "center" %} style="object-position: {{ a.cover_focus }};"{% endif %} loading="lazy" decoding="async">
       {%- else %}
       <div class="card-ph" aria-hidden="true"><span>☀</span></div>
       {%- endif %}

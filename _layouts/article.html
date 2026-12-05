@@ -36,7 +36,7 @@ body_class: page-article
 
   {%- if page.cover_image %}
   <figure class="post-cover wrap">
-    <img src="{{ page.cover_image | relative_url }}" alt="{{ page.cover_alt | default: '' | escape }}" width="1600" height="1000" fetchpriority="high" decoding="async">
+    <img src="{{ page.cover_image | relative_url }}" alt="{{ page.cover_alt | default: '' | escape }}" fetchpriority="high" decoding="async">
   </figure>
   {%- endif %}
 

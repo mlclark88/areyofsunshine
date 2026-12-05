@@ -64,6 +64,19 @@ content:
           media: images
           path: images/uploads
 
+      - name: cover_focus
+        label: Card crop focus
+        type: select
+        default: center
+        description: Blog cards crop the cover slightly. Pick the side to keep if the crop cuts off text or your subject. The article page always shows the full image.
+        options:
+          values:
+            - { value: center, label: Center }
+            - { value: left, label: Left }
+            - { value: right, label: Right }
+            - { value: top, label: Top }
+            - { value: bottom, label: Bottom }
+
       - name: cover_alt
         label: Cover image alt text
         type: string
