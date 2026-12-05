@@ -1,0 +1,117 @@
+{%- comment -%} SEO, social and structured data for every Jekyll-built page {%- endcomment -%}
+{%- assign is_article = false -%}
+{%- if page.collection == "articles" -%}{%- assign is_article = true -%}{%- endif -%}
+
+{%- if page.seo_title and page.seo_title != "" -%}
+  {%- assign seo_title = page.seo_title -%}
+{%- elsif page.title -%}
+  {%- assign seo_title = page.title | append: " | " | append: site.title -%}
+{%- else -%}
+  {%- assign seo_title = site.title -%}
+{%- endif -%}
+
+{%- assign seo_desc = page.seo_description -%}
+{%- if seo_desc == nil or seo_desc == "" -%}{%- assign seo_desc = page.summary -%}{%- endif -%}
+{%- if seo_desc == nil or seo_desc == "" -%}{%- assign seo_desc = page.description -%}{%- endif -%}
+{%- if seo_desc == nil or seo_desc == "" -%}{%- assign seo_desc = site.description -%}{%- endif -%}
+{%- assign seo_desc = seo_desc | strip_html | strip_newlines | strip | truncate: 160 -%}
+
+{%- assign share_image = page.cover_image | default: site.default_image -%}
+{%- assign share_image_url = share_image | absolute_url -%}
+{%- assign share_image_alt = page.cover_alt | default: page.title | default: site.title -%}
+{%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seo_title | strip_html | escape }}</title>
+<meta name="description" content="{{ seo_desc | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if page.noindex or page.published == false %}
+<meta name="robots" content="noindex, nofollow">
+{%- else %}
+<meta name="robots" content="index, follow, max-image-preview:large">
+{%- endif %}
+<meta name="author" content="{{ page.author | default: site.default_author | escape }}">
+
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:locale" content="{{ site.lang }}">
+<meta property="og:title" content="{{ seo_title | strip_html | escape }}">
+<meta property="og:description" content="{{ seo_desc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ share_image_url }}">
+<meta property="og:image:alt" content="{{ share_image_alt | escape }}">
+{%- if is_article %}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{%- if page.category %}<meta property="article:section" content="{{ page.category | escape }}">{% endif %}
+<meta property="article:author" content="{{ page.author | default: site.default_author | escape }}">
+{%- else %}
+<meta property="og:type" content="website">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title | strip_html | escape }}">
+<meta name="twitter:description" content="{{ seo_desc | escape }}">
+<meta name="twitter:image" content="{{ share_image_url }}">
+<meta name="twitter:image:alt" content="{{ share_image_alt | escape }}">
+
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} articles" href="{{ '/blog/feed.xml' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- if is_article and page.cover_image %}
+<link rel="preload" as="image" href="{{ page.cover_image | relative_url }}" fetchpriority="high">
+{%- endif %}
+
+{%- if is_article %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ seo_desc | jsonify }},
+  "image": [{{ share_image_url | jsonify }}],
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+  {%- if page.category %}
+  "articleSection": {{ page.category | jsonify }},
+  {%- endif %}
+  "wordCount": {{ page.content | strip_html | number_of_words }},
+  "author": { "@type": "Person", "name": {{ page.author | default: site.default_author | jsonify }}, "url": {{ '/#about' | absolute_url | jsonify }} },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "logo": { "@type": "ImageObject", "url": {{ site.default_image | absolute_url | jsonify }} }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ canonical | jsonify }} },
+  "url": {{ canonical | jsonify }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+    {%- if page.travel_guide %}
+    { "@type": "ListItem", "position": 2, "name": "Travel Guides", "item": {{ '/travel-guides/' | absolute_url | jsonify }} },
+    {%- else %}
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ '/blog/' | absolute_url | jsonify }} },
+    {%- endif %}
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }} }
+  ]
+}
+</script>
+{%- elsif page.schema_type %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {{ page.schema_type | jsonify }},
+  "name": {{ page.title | default: site.title | jsonify }},
+  "description": {{ seo_desc | jsonify }},
+  "url": {{ canonical | jsonify }},
+  "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+}
+</script>
+{%- endif %}
